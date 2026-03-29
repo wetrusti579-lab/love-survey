@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Empress Loyalty Challenge</title>
+    <style>
+        :root { 
+            --sea-blue: #0077be; 
+            --gold: #d4af37; 
+            --glass: rgba(0, 40, 80, 0.7); 
+        }
+
+        body, html { 
+            height: 100%; 
+            margin: 0; 
+            font-family: 'Georgia', serif; 
+            transition: background 1s ease-in-out;
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* Initial Background (Page 1) */
+        body.bg-1 { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2073'); }
+        /* Page 2 Background */
+        body.bg-2 { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1510076857177-7470076d4098?q=80&w=2072'); }
+        /* Page 3 Background */
+        body.bg-3 { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1471922694854-ff1b63b20054?q=80&w=2072'); }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .survey-card { 
+            background: var(--glass); 
+            backdrop-filter: blur(15px);
+            padding: 40px; 
+            border-radius: 25px; 
+            border: 2px solid var(--sea-blue); 
+            width: 90%; 
+            max-width: 500px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6); 
+            text-align: center;
+            color: white;
+        }
+
+        h1 { color: #87ceeb; text-transform: uppercase; letter-spacing: 3px; font-size: 1.4rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .step { display: none; }
+        .active { display: block; animation: fadeIn 0.8s; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .group { margin-bottom: 15px; text-align: left; }
+        label { display: block; margin-bottom: 5px; color: #87ceeb; font-weight: bold; }
+        input, textarea, select { 
+            width: 100%; padding: 12px; background: rgba(255,255,255,0.1); 
+            border: 1px solid var(--sea-blue); color: white; border-radius: 8px; box-sizing: border-box; 
+        }
+
+        button { 
+            width: 100%; padding: 15px; background: var(--sea-blue); 
+            color: white; border: none; border-radius: 8px; font-weight: bold; 
+            cursor: pointer; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s;
+        }
+        button:hover { background: #00aaff; box-shadow: 0 0 15px var(--sea-blue); }
+
+        .congrats-final { display: none; color: #fff; line-height: 1.6; }
+        .empress-name { color: var(--gold); font-size: 1.8rem; display: block; margin: 15px 0; font-weight: bold; text-shadow: 0 0 10px var(--gold); }
+    </style>
+</head>
+<body class="bg-1">
+
+<div class="container">
+    <div class="survey-card">
+        <form id="empressForm" action="https://formspree.io/f/Juniorbensonidahosa2004@gmail.com" method="POST">
+            
+            <div class="step active" id="step1">
+                <h1>The Sea of Love</h1>
+                <p><i>Phase 1: Your Beginnings</i></p>
+                <div class="group"><label>1. Who is your soulmate?</label><input type="text" name="Partners_Name" required></div>
+                <div class="group"><label>2. Describe your first date.</label><input type="text" name="First_Date"></div>
+                <div class="group"><label>3. What made you fall for him?</label><input type="text" name="Falling_Reason"></div>
+                <div class="group"><label>4. Your favorite romantic song together?</label><input type="text" name="Love_Song"></div>
+                <div class="group"><label>5. How does he make you feel secure?</label><textarea name="Security" rows="2"></textarea></div>
+                <button type="button" onclick="nextStep(2)">Next: Blue Champagne →</button>
+            </div>
+
+            <div class="step" id="step2">
+                <h1>Blue Champagne</h1>
+                <p><i>Phase 2: The Deep Bond</i></p>
+                <div class="group"><label>1. If your love was a color, why is it Sea Blue?</label><input type="text" name="Color_Meaning"></div>
+                <div class="group"><label>2. What is your secret nickname for him?</label><input type="text" name="Nickname"></div>
+                <div class="group"><label>3. How do you handle life's storms together?</label><textarea name="Storms" rows="2"></textarea></div>
+                <div class="group"><label>4. What is the most loyal thing you've done for him?</label><input type="text" name="Loyal_Act"></div>
+                <div class="group"><label>5. One thing you want to do with him forever?</label><input type="text" name="Forever_Goal"></div>
+                <button type="button" onclick="nextStep(3)">Next: The Future →</button>
+            </div>
+
+            <div class="step" id="step3">
+                <h1>Empress Legacy</h1>
+                <p><i>Phase 3: The Final Vow</i></p>
+                <div class="group"><label>1. Definition of true faithfulness?</label><input type="text" name="Faithful_Meaning"></div>
+                <div class="group"><label>2. Dedication Level (1-10)?</label><select name="Dedication"><option>10</option><option>9</option></select></div>
+                <div class="group"><label>3. Where will you be in 10 years?</label><input type="text" name="Future_10yrs"></div>
+                <div class="group"><label>4. Why is he the only one for you?</label><textarea name="The_Only_One" rows="2"></textarea></div>
+                <div class="group"><label>5. How many children do you want to have with him?</label><input type="number" name="Children_Count" value="6"></div>
+                
+                <button type="submit">Complete the Journey</button>
+            </div>
+        </form>
+
+        <div id="congrats" class="congrats-final">
+            <h2 style="color: var(--gold);">SURPRISE!</h2>
+            <p>CONGRATULATIONS <span class="empress-name">EMPRESS PRISCILLOVE</span></p>
+            <p>YOUR ANSWERS AND HIS ANSWERS SHOW YOU DESERVE EACH OTHER.</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    function nextStep(step) {
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('step' + step).classList.add('active');
+        
+        // Change Background Class
+        document.body.className = 'bg-' + step;
+        window.scrollTo(0,0);
+    }
+
+    const form = document.getElementById('empressForm');
+    form.onsubmit = async (e) => {
+        e.preventDefault();
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+        });
+        if (response.ok) {
+            document.getElementById('empressForm').style.display = 'none';
+            document.getElementById('congrats').style.display = 'block';
+        }
+    };
+</script>
+</body>
+</html>
